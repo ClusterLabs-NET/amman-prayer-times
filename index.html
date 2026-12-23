@@ -103,8 +103,14 @@
   td.sr { color: var(--muted); }
 
   .msg { text-align: center; color: var(--cream); margin: 40px 0; font-size: 16px; }
-  footer { margin-top: 26px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  footer { margin-top: 36px; text-wrap: balance; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6; }
   footer a { color: var(--cream); text-decoration: none; }
+  .waqf { margin: 0 0 22px; }
+  .waqf::before { content: ""; display: block; width: 28px; height: 2px; background: var(--gold); border-radius: 2px; margin: 0 auto 16px; }
+  .waqf-en { font-size: 14px; color: var(--cream); margin: 0; }
+  .waqf-ar { font-size: 15px; color: var(--cream); margin: 4px 0 10px; }
+  .waqf-by { font-size: 11.5px; line-height: 1.7; color: var(--muted); margin: 0; }
+  .meta { font-size: 11px; opacity: .8; margin: 0; }
   [hidden] { display: none !important; }
 
   @media (min-width: 700px) {
@@ -150,9 +156,12 @@
   </main>
 
   <footer>
-    Times from the <a href="https://www.awqaf.gov.jo/ar/Pages/PrayerTime" rel="noopener">Jordan Ministry of Awqaf</a><br>
-    <span id="updated"></span><br>
-    <a href="https://clusterlabs.net" rel="noopener">Cluster Labs</a>
+    <div class="waqf">
+      <p class="waqf-en">Developed as a waqf<br>for the benefit of all the Ummah</p>
+      <p class="waqf-ar" lang="ar" dir="rtl">وقفٌ لله لنفع الأمّة جمعاء</p>
+      <p class="waqf-by"><a href="https://clusterlabs.net" rel="noopener">Cluster Labs</a><br>Jordan Valley Banks for Information Technology</p>
+    </div>
+    <p class="meta">Times from the <a href="https://www.awqaf.gov.jo/ar/Pages/PrayerTime" rel="noopener">Jordan Ministry of Awqaf</a> · <span id="updated"></span></p>
   </footer>
 </div>
 
