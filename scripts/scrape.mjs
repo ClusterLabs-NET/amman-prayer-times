@@ -2,6 +2,7 @@
 // Source: https://www.awqaf.gov.jo/ar/Pages/PrayerTime (Amman is the default city).
 // Usage: node scripts/scrape.mjs [--file saved.html] [--out times.json]
 import { readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 
 const SOURCE = "https://www.awqaf.gov.jo/ar/Pages/PrayerTime";
 const KEYS = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
@@ -14,7 +15,7 @@ async function getHtml() {
   const file = opt("--file");
   if (file) return readFile(file, "utf8");
   let lastErr;
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       const res = await fetch(SOURCE, {
         headers: {
@@ -31,6 +32,15 @@ async function getHtml() {
       console.warn(`Attempt ${attempt} failed: ${e.message}`);
       await new Promise((r) => setTimeout(r, attempt * 5000));
     }
+  }
+  // Fallback: curl over IPv4 with a long connect timeout (some .gov.jo hosts are slow or IPv6-broken).
+  try {
+    console.warn("Trying curl -4 fallback...");
+    return execFileSync("curl", ["-4", "-sSL", "--fail", "--connect-timeout", "60", "-m", "120",
+      "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36",
+      SOURCE], { encoding: "utf8", maxBuffer: 20e6 });
+  } catch (e) {
+    console.warn(`curl fallback failed: ${e.message}`);
   }
   throw lastErr;
 }
