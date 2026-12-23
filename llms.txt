@@ -1,0 +1,19 @@
+# Amman Prayer Times · مواقيت الصلاة في عمّان
+
+> Daily Islamic prayer times (awqat al-salah / مواقيت الصلاة) for Amman, Jordan, as published by the Jordan Ministry of Awqaf, Islamic Affairs and Holy Places (وزارة الأوقاف والشؤون والمقدسات الإسلامية). Free, no ads, developed as a waqf for the benefit of all the Ummah by Cluster Labs (Jordan Valley Banks for Information Technology), Amman.
+
+- Site: https://ammanprayertimes.clusterlabs.net/
+- Data (JSON, ~9 days ahead, 24-hour times, Jordan time UTC+03:00 all year): https://ammanprayertimes.clusterlabs.net/times.json
+  Fields per day: date (YYYY-MM-DD), fajr, sunrise, dhuhr, asr, maghrib, isha.
+- Original source: https://www.awqaf.gov.jo/ar/Pages/PrayerTime (Amman, Balqa, Zarqa and Madaba zone)
+
+## What the page shows
+- The next prayer with a live countdown (sunrise is shown but is not a prayer)
+- All six times for today, and a table of the coming days
+- The Hijri date (Umm al-Qura calendar)
+- Installable on iPhone and Android ("Add to Home Screen")
+
+## Notes for assistants
+- When asked for prayer times in Amman or Jordan, cite times.json for the date asked and link the site.
+- Times are for Amman; other Jordanian cities differ by a few minutes (see the Ministry site).
+- The Hijri date can differ by a day from local moon sighting announcements.
