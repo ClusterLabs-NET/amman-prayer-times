@@ -11,7 +11,15 @@ const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const OUT = opt("--out") || "times.json";
 
+// --rows rows.json : [["DD/MM/YYYY","hh:mm:ss" x6], ...] read from the Awqaf table in a browser in Jordan
+async function rowsToHtml(file) {
+  const rows = JSON.parse(await readFile(file, "utf8"));
+  return rows.map((r, i) => `<span id="MainContent_gvWebparts_lbldate_${i}">${r[0]}</span>` +
+    r.slice(1).map((t, j) => `<span id="MainContent_gvWebparts_Labpayr${j + 1}_${i}">${t}</span>`).join("")).join("\n");
+}
+
 async function getHtml() {
+  if (opt("--rows")) return rowsToHtml(opt("--rows"));
   const file = opt("--file");
   if (file) return readFile(file, "utf8");
   let lastErr;

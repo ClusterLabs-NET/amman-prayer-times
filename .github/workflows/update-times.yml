@@ -1,8 +1,9 @@
 name: Update prayer times
 
+# The Awqaf site refuses connections from GitHub's servers (outside Jordan), so there is no schedule here.
+# times.json is refreshed twice a week by a scheduled job that reads the table from a browser in Amman
+# (node scripts/scrape.mjs --rows rows.json). This manual run is kept for testing.
 on:
-  schedule:
-    - cron: "17 0 * * *"   # daily, 03:17 Amman time (UTC+3)
   workflow_dispatch: {}
 
 permissions:
