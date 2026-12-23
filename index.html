@@ -68,21 +68,25 @@
   .wrap {
     max-width: 460px;
     margin: 0 auto;
-    padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 28px);
+    padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 28px);
   }
   .num { font-variant-numeric: tabular-nums; }
 
-  header { text-align: center; margin-bottom: 18px; }
+  header { text-align: center; margin-bottom: 12px; }
   .city { font-size: 12px; line-height: 1.6; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
   .greg { font-size: 16px; margin: 0; }
   .hijri { font-size: 16px; margin: 4px 0 0; color: var(--gold); font-weight: 600; }
 
   /* Mihrab arch */
+  /* The arch scales with the screen height so today's six times fit without scrolling */
   .arch {
     position: relative;
-    width: min(100%, 340px);
+    container-type: inline-size;
+    width: min(100%, 320px, calc((100vh - 430px) * 200 / 230));
+    width: min(100%, 320px, calc((100svh - 430px) * 200 / 230));
+    min-width: 230px;
     aspect-ratio: 200 / 230;
-    margin: 0 auto 26px;
+    margin: 0 auto 16px;
   }
   .arch > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .arch-inner {
@@ -91,13 +95,13 @@
     text-align: center;
     padding: 30% 12% 6%;
   }
-  .label { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); margin: 0; font-weight: 600; }
-  .next-name { font-size: clamp(34px, 11vw, 46px); line-height: 1.05; margin: 8px 0 0; color: var(--gold); font-weight: 700; }
-  .next-ar { font-size: 20px; margin: 4px 0 0; color: var(--gold); opacity: .9; }
-  .next-at { font-size: 16px; margin: 10px 0 0; color: var(--muted); }
+  .label { font-size: max(10px, 3.9cqw); letter-spacing: .16em; text-transform: uppercase; color: var(--cream); margin: 0; font-weight: 600; }
+  .next-name { font-size: 14.5cqw; line-height: 1.05; margin: 2.6cqw 0 0; color: var(--gold); font-weight: 700; }
+  .next-ar { font-size: 6.6cqw; margin: 1cqw 0 0; color: var(--gold); opacity: .9; }
+  .next-at { font-size: max(13px, 5.2cqw); margin: 3cqw 0 0; color: var(--muted); }
   .countdown {
     display: inline-flex; align-items: center; gap: 8px;
-    font-size: clamp(30px, 10vw, 40px); font-weight: 600; margin: 6px 0 0; letter-spacing: .02em;
+    font-size: 12.5cqw; font-weight: 600; margin: 1.5cqw 0 0; letter-spacing: .02em;
   }
   .countdown svg { width: .8em; height: .8em; display: none; }
   .warn .countdown { color: var(--orange); }
@@ -108,7 +112,7 @@
   .list { list-style: none; margin: 0 0 28px; padding: 0; }
   .row {
     display: grid; grid-template-columns: 28px 1fr auto auto; align-items: center; gap: 12px;
-    padding: 13px 14px; border-radius: 12px;
+    padding: 10px 14px; border-radius: 12px;
   }
   .row + .row { margin-top: 2px; }
   .row svg { width: 24px; height: 24px; color: var(--cream); }
