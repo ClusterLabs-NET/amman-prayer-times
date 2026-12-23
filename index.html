@@ -134,18 +134,32 @@
   td.sr { color: var(--muted); }
 
   .msg { text-align: center; color: var(--cream); margin: 40px 0; font-size: 16px; }
-  .about { margin: 34px 6px 0; font-size: 12px; line-height: 1.7; color: rgba(255,255,255,.5); }
-  .about h2 { margin: 0 0 6px; }
-  .about p { margin: 0 0 8px; }
-  .about [lang="ar"] { font-size: 13px; }
   footer { margin-top: 36px; text-wrap: balance; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6; }
   footer a { color: var(--cream); text-decoration: none; }
-  .waqf { margin: 0 0 22px; }
+  .waqf { margin: 0 0 20px; }
   .waqf::before { content: ""; display: block; width: 28px; height: 2px; background: var(--gold); border-radius: 2px; margin: 0 auto 16px; }
   .waqf-en { font-size: 14px; color: var(--cream); margin: 0; }
   .waqf-ar { font-size: 15px; color: var(--cream); margin: 4px 0 10px; }
   .waqf-by { font-size: 11.5px; line-height: 1.7; color: var(--muted); margin: 0; }
-  .meta { font-size: 11px; opacity: .8; margin: 0; }
+  .about-btn {
+    margin: 4px auto 0; display: inline-block; background: none; border: 1px solid rgba(244,230,194,.28);
+    color: var(--cream); font: inherit; font-size: 12px; letter-spacing: .04em; padding: 7px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .about-btn:active { background: rgba(244,230,194,.08); }
+  .sheet {
+    border: 0; padding: 26px 24px calc(env(safe-area-inset-bottom) + 26px); margin: auto auto 0; width: 100%; max-width: 460px;
+    max-height: 85vh; overflow: auto; background: var(--teal-dark); color: var(--white);
+    border-radius: 20px 20px 0 0; font-size: 14px; line-height: 1.7;
+  }
+  .sheet::backdrop { background: rgba(0,0,0,.45); }
+  .sheet h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); margin: 0 0 14px; font-weight: 600; }
+  .sheet h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); margin: 18px 0 4px; font-weight: 600; }
+  .sheet p { margin: 0 0 10px; color: rgba(255,255,255,.78); }
+  .sheet .ar-p { font-size: 15px; }
+  .sheet a { color: var(--gold); text-decoration: none; }
+  .sheet-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: var(--cream); display: grid; place-items: center; cursor: pointer; }
+  .sheet-close svg { width: 16px; height: 16px; }
+  @media (min-width: 700px) { .sheet { margin: auto; border-radius: 20px; } }
   [hidden] { display: none !important; }
 
   @media (min-width: 700px) {
@@ -188,11 +202,6 @@
     <div class="days"><table class="num"><thead><tr>
       <th>Date</th><th>Fajr</th><th>Sunrise</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th>
     </tr></thead><tbody id="days"></tbody></table></div>
-    <section class="about" aria-label="About">
-      <h2>About · عن الصفحة</h2>
-      <p lang="ar" dir="rtl">مواقيت الصلاة في عمّان اليوم (أوقات الصلاة في الأردن): الفجر والشروق والظهر والعصر والمغرب والعشاء، كما تنشرها وزارة الأوقاف والشؤون والمقدسات الإسلامية، مع عدّاد تنازلي لموعد الأذان القادم والتاريخ الهجري وجدول الأيام القادمة. يمكن إضافة الصفحة إلى الشاشة الرئيسية في الهاتف.</p>
-      <p>Prayer times (awqat al-salah) for Amman, Jordan today: Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha, as published by the Jordan Ministry of Awqaf, with a live countdown to the next adhan, the Hijri date and the coming days. Add it to your phone's Home Screen for quick access.</p>
-    </section>
   </main>
 
   <footer>
@@ -201,8 +210,21 @@
       <p class="waqf-ar" lang="ar" dir="rtl">وقفٌ لله لنفع الأمّة جمعاء</p>
       <p class="waqf-by"><a href="https://clusterlabs.net" rel="noopener">Cluster Labs</a><br>Jordan Valley Banks for Information Technology</p>
     </div>
-    <p class="meta">Times from the <a href="https://www.awqaf.gov.jo/ar/Pages/PrayerTime" rel="noopener">Jordan Ministry of Awqaf</a> · <span id="updated"></span></p>
+    <button class="about-btn" id="aboutBtn" type="button" aria-haspopup="dialog">About · <span lang="ar">عن الصفحة</span></button>
   </footer>
+
+  <dialog class="sheet" id="about" aria-labelledby="aboutTitle">
+    <button class="sheet-close" id="aboutClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="aboutTitle">About · <span lang="ar">عن الصفحة</span></h2>
+    <p lang="ar" dir="rtl" class="ar-p">مواقيت الصلاة في عمّان اليوم (أوقات الصلاة في الأردن): الفجر والشروق والظهر والعصر والمغرب والعشاء، كما تنشرها وزارة الأوقاف والشؤون والمقدسات الإسلامية، مع عدّاد تنازلي لموعد الأذان القادم والتاريخ الهجري وجدول الأيام القادمة.</p>
+    <p>Prayer times (awqat al-salah) for Amman, Jordan: Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha, as published by the Jordan Ministry of Awqaf, with a live countdown to the next adhan, the Hijri date and the coming days.</p>
+    <h3>Add to Home Screen · <span lang="ar">إضافة إلى الشاشة الرئيسية</span></h3>
+    <p>iPhone: Safari → Share → Add to Home Screen. Android: Chrome menu → Add to Home screen.</p>
+    <h3>Source · <span lang="ar">المصدر</span></h3>
+    <p><a href="https://www.awqaf.gov.jo/ar/Pages/PrayerTime" rel="noopener">Jordan Ministry of Awqaf</a> · <span id="updated"></span><br>Times are for Amman; other cities differ by a few minutes. The Hijri date may differ by a day from the official moon sighting.</p>
+  </dialog>
 </div>
 
 <script>
@@ -389,6 +411,17 @@
     gtag("event", "app_open", { display_mode: standalone ? "home_screen" : "browser" });
     addEventListener("appinstalled", () => gtag("event", "app_installed"));
   } catch (e) {}
+
+  const sheet = $("about");
+  $("aboutBtn").addEventListener("click", () => {
+    if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
+    try { gtag("event", "about_open"); } catch (e) {}
+  });
+  $("aboutClose").addEventListener("click", () => sheet.close ? sheet.close() : sheet.removeAttribute("open"));
+  sheet.addEventListener("click", e => {
+    const r = sheet.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) sheet.close();
+  });
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("sw.js").catch(() => {});
