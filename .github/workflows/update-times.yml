@@ -1,0 +1,35 @@
+name: Update prayer times
+
+on:
+  schedule:
+    - cron: "17 0 * * *"   # daily, 03:17 Amman time (UTC+3)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-times
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scrape Ministry of Awqaf (Amman)
+        run: node scripts/scrape.mjs --out times.json
+      - name: Commit times.json if changed
+        run: |
+          if git diff --quiet -- times.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add times.json
+          git commit -m "Update prayer times $(TZ=Asia/Amman date +%F)"
+          git push
