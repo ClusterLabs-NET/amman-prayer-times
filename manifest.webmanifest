@@ -1,7 +1,7 @@
 {
-  "name": "Amman Prayer Times · مواقيت الصلاة في عمّان",
+  "name": "Amman Prayer Times · مواقيت الصلاة في مدينة عمّان",
   "short_name": "Prayer Times",
-  "description": "مواقيت الصلاة في عمّان حسب وزارة الأوقاف مع عدّاد للصلاة القادمة. Prayer times for Amman from the Jordan Ministry of Awqaf, with a countdown to the next prayer.",
+  "description": "مواقيت الصلاة في مدينة عمّان حسب وزارة الأوقاف مع عدّاد للصلاة القادمة. Prayer times for Amman from the Jordan Ministry of Awqaf, with a countdown to the next prayer.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
