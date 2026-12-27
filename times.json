@@ -2,26 +2,8 @@
   "city": "Amman",
   "source": "https://www.awqaf.gov.jo/ar/Pages/PrayerTime",
   "utcOffset": "+03:00",
-  "updated": "2026-12-23T01:14:43.250Z",
+  "updated": "2026-12-27T16:14:27.628Z",
   "days": [
-    {
-      "date": "2026-12-23",
-      "fajr": "06:06",
-      "sunrise": "07:27",
-      "dhuhr": "12:36",
-      "asr": "15:19",
-      "maghrib": "17:44",
-      "isha": "19:05"
-    },
-    {
-      "date": "2026-12-24",
-      "fajr": "06:06",
-      "sunrise": "07:27",
-      "dhuhr": "12:36",
-      "asr": "15:20",
-      "maghrib": "17:44",
-      "isha": "19:05"
-    },
     {
       "date": "2026-12-25",
       "fajr": "06:07",
